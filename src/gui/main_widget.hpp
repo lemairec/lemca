@@ -7,7 +7,6 @@
 #include "base/keyboard_widget.hpp"
 #include "wifi_widget.hpp"
 #include "cmd_widget.hpp"
-#include "init_widget.hpp"
 
 class MainWidget : public BaseWidget {
     MainWidget();
