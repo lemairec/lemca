@@ -124,6 +124,7 @@ void OptionWidget::setSize(int width, int height){
     setSizePage5();
     setSizePage6();
     setSizePage7();
+    setSizePage8();
     
     m_select_widget.setSize(width, height);
     //m_keypad_widget.setSize(width, height);
@@ -163,6 +164,10 @@ void OptionWidget::draw(){
     if(m_page == 3){
         drawPage3();
     }
+    
+    if(m_page == 8){
+        drawPage8();
+    };
     
     if(Framework::Instance().m_config.isTechnicien()){
         drawButtonImageCarre(m_button_p4, m_imgOptionBlanc, 0.4, (m_page == 4));
@@ -233,6 +238,8 @@ int OptionWidget::onMouse(int x, int y){
             onMousePage6(x, y);
         } else if(m_page == 7){
             onMousePage7(x, y);
+        } else if(m_page == 8){
+            onMousePage8(x, y);
         }
         MainWidget::instancePtr()->setSize(m_width, m_height);
     }
@@ -678,7 +685,7 @@ void OptionWidget::setSizePage4(){
     m_update_deps.setResizeStd(m_part_2_m, y, Langage::getKey("UPDATE_DEPS"), true, m_part_1_w/2);
     y+= m_y_inter;
     y+= m_y_inter;
-    m_reset_lemca.setResizeStd(m_part_2_m, y, Langage::getKey("RESET_OS"), true, m_part_1_w/2);
+    m_constructor_code.setResizeStd(m_part_2_m, y, Langage::getKey("CONSTRUCTOR_CODE"), true, m_part_1_w/2);
     y+= m_y_inter;
     y+= m_y_inter;
    
@@ -760,7 +767,7 @@ void OptionWidget::drawPage4(){
     drawPart2Title(m_y_begin-3*m_y_inter, 6*m_y_inter, Langage::getKey("OPERATING_SYSTEM"));
     drawButtonLabel2(m_update_lemca);
     drawButtonLabel2(m_update_deps);
-    drawButtonLabel2(m_reset_lemca);
+    drawButtonLabel2(m_constructor_code);
     
     drawPart2Title(m_version_selected.m_y-m_y_inter, 2*m_y_inter, "", true);
     if(m_select_widget.m_close){
@@ -813,9 +820,8 @@ void OptionWidget::onMousePage4(int x, int y){
     if(m_update_deps.isActive(x, y)){
         call("echo lemca | su -c \"sh " + DirectoryManager::instance().getSourceDirectory() + "/src/sh/install_dep.sh\"");
     }
-    if(m_reset_lemca.isActive(x, y)){
-        f.m_config.m_constructor = -1;
-        f.initOrLoadConfig();
+    if(m_constructor_code.isActive(x, y)){
+        m_page = 8;
     }
     if(m_send_images.isActive(x, y)){
         call("sh " + DirectoryManager::instance().getSourceDirectory() + "/src/sh/send_images.sh");
@@ -1383,6 +1389,97 @@ void OptionWidget::onMousePage7(int x, int y){
     if(m_button_serial.isActive(x, y)){
         f.m_config.m_serial = !f.m_config.m_serial;
         f.initOrLoadConfig();
+    }
+}
+
+void OptionWidget::setSizePage8(){
+    m_y2 = m_height*0.04;
+    m_x2 = m_y2;
+    m_width2 = m_width-2*m_y2-m_gros_button*2.4;
+    m_height2 = m_height-2*m_y2;
+    
+    int x = 0.55*m_width;
+    int y = 0.65*m_height;
+    int inter = 0.1*m_height;
+    m_code_constructeur.setResize(x, y);
+    y+=1.5*inter;
+
+    m_button_ok.setResizeStd(0.3*m_width2, 0.85*m_height, "OK", true);
+    m_button_cancel.setResizeStd(0.7*m_width2, 0.85*m_height, "CANCEL", true);
+}
+void OptionWidget::drawPage8(){
+    KeyBoardWidget & key_board_widget = MainWidget::instancePtr()->m_key_board_widget;
+    
+   
+    m_painter->setPen(m_pen_black);
+    m_painter->setBrush(m_brush_white);
+    m_painter->drawRoundedRect(m_x2, m_y2, m_width2, m_height2, RAYON_ROUNDED, RAYON_ROUNDED);
+    
+    int y = 0.15*m_height;
+    int inter = 0.1*m_height;
+    y+=inter*1.5;
+    drawText("Veuillez saissir votre code constructeur", 0.25*m_width, y, sizeText_big);
+    y+=inter;
+    drawText(" - 000000 si vous n'etes pas constructeur", 0.25*m_width, y, sizeText_big);
+    y+=inter;
+    
+    drawText("Code constructeur", 0.25*m_width, m_code_constructeur.m_y, sizeText_big);
+    drawValueGuiKeyBoard(m_code_constructeur);
+    
+    drawButtonLabel2(m_button_ok);
+    drawButtonLabel2(m_button_cancel);
+    
+    if(!key_board_widget.m_close){
+        key_board_widget.draw();
+    }
+}
+void OptionWidget::onMousePage8(int x, int y){
+    KeyBoardWidget & key_board_widget = MainWidget::instancePtr()->m_key_board_widget;
+    //Framework & f = Framework::Instance();
+    if(!key_board_widget.m_close){
+        key_board_widget.onMouse(x, y);
+        std::string password = key_board_widget.getText().toUtf8().constData();
+        m_code_constructeur.m_text = password;
+        if(key_board_widget.m_close){
+            /*QString s2 = key_board_widget.m_res;
+            s2 += "\r\n";
+            std::string s = s2.toUtf8().constData();*/
+            //f.sendMessages(s);
+        }
+    } else {
+        if(isActiveValueGuiKeyBoard(m_code_constructeur, x, y)){
+            key_board_widget.m_close = false;
+        }
+        
+        if(m_button_ok.isActive(x, y)){
+            Framework & f = Framework::Instance();
+            if(m_code_constructeur.m_text == "000000"){
+                f.m_config.m_constructor = 0;
+            } else if(m_code_constructeur.m_text == "MAR452"){
+                f.m_config.m_constructor = 1;
+            } else if(m_code_constructeur.m_text == "VAN613"){
+                f.m_config.m_constructor = 2;
+            } else if(m_code_constructeur.m_text == "BIN273"){
+                f.m_config.m_constructor = 3;
+            } else if(m_code_constructeur.m_text == "AGR296"){
+                f.m_config.m_constructor = 4;
+            } else if(m_code_constructeur.m_text == "AGR528"){ //agrivaux
+                f.m_config.m_constructor = 5;
+            } else if(m_code_constructeur.m_text == "LAF763"){ //laforge
+                f.m_config.m_constructor = 6;
+            } else if(m_code_constructeur.m_text == "OLI546"){ //oliver
+                f.m_config.m_constructor = 7;
+            } else if(m_code_constructeur.m_text == "FEE876"){ //FEELCROP
+                f.m_config.m_constructor = 8;
+            }
+            f.initOrLoadConfig();
+            m_page = 0;
+            m_close = true;
+        }
+        if(m_button_cancel.isActive(x, y)){
+            m_page = 0;
+            m_close = true;
+        }
     }
 }
 

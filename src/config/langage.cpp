@@ -130,7 +130,7 @@ Langage::Langage(){
     add("FR", "OPERATING_SYSTEM", "Système d'exploitations");
     add("FR", "UPDATE_OS", "Mise à jour");
     add("FR", "UPDATE_DEPS", "Installer dépendances");
-    add("FR", "RESET_OS", "Reinitialiser");
+    add("FR", "CONSTRUCTOR_CODE", "Code constructeur");
     
     
     add("EN", "OK", "OK");
@@ -176,7 +176,7 @@ Langage::Langage(){
     add("EN", "OPERATING_SYSTEM", "Operating System");
     add("EN", "UPDATE_OS", "Update OS");
     add("EN", "UPDATE_DEPS", "Install dependances");
-    add("EN", "RESET_OS", "reset");
+    add("EN", "CONSTRUCTOR_CODE", "constructor code");
     
     add("NL", "OK", "OK");
     add("NL", "CANCEL", "annuleren");
@@ -218,7 +218,7 @@ Langage::Langage(){
     add("NL", "OPERATING_SYSTEM", "Besturingssysteem");
     add("NL", "UPDATE_OS", "Bijwerken");
     add("NL", "UPDATE_DEPS", "Afhankelijkheden installeren");
-    add("NL", "RESET_OS", "Opnieuw instellen");
+    add("NL", "CONSTRUCTOR_CODE", "fabrikantcode");
 
     add("IT", "OK", "OK");
     add("IT", "CANCEL", "Cancella");
@@ -265,7 +265,7 @@ Langage::Langage(){
     add("IT", "OPERATING_SYSTEM", "Sistema di coltivazione");
     add("IT", "UPDATE_OS", "Aggiornamento");
     add("IT", "UPDATE_DEPS", "Installare le dipendenze");
-    add("IT", "RESET_OS", "Reset");
+    add("IT", "CONSTRUCTOR_CODE", "Codice produttore");
 
     add("ES", "OK", "OK");
     add("ES", "CANCEL", "Cancelar");
@@ -312,7 +312,7 @@ Langage::Langage(){
     add("ES", "OPERATING_SYSTEM", "Sistema agrícola");
     add("ES", "UPDATE_OS", "Actualización");
     add("ES", "UPDATE_DEPS", "Instalar dependencias");
-    add("ES", "RESET_OS", "Restablecer");
+    add("ES", "CONSTRUCTOR_CODE", "Código de fabricante");
     
     
     add("RU", "OK", "OK");
@@ -363,7 +363,7 @@ Langage::Langage(){
     add("RU", "OPERATING_SYSTEM", "Операционная система");
     add("RU", "UPDATE_OS", "обновление");
     add("RU", "UPDATE_DEPS", "Установить зависимости");
-    add("RU", "RESET_OS", "Сброс");
+    add("RU", "CONSTRUCTOR_CODE", "код производителя");
     //verifyAll();
 }
 

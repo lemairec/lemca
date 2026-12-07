@@ -119,7 +119,7 @@ public:
     
     SelectButtonGui m_version_selected;
     
-    ButtonGui m_reset_lemca;
+    ButtonGui m_constructor_code;
     
     ButtonGui m_log_run;
     ButtonGui m_send_images;
@@ -203,6 +203,14 @@ public:
     void drawSeparateurH();
     void drawSeparateurV1(double y);
     void drawSeparateurV2(double y);
+    
+    ValueGuiKeyBoard m_code_constructeur;
+    ButtonGui m_button_cancel;
+    ButtonGui m_button_ok;
+    
+    void setSizePage8();
+    void drawPage8();
+    void onMousePage8(int x, int y);
 };
 
 #endif

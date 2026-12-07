@@ -18,7 +18,6 @@ public:
     WifiWidget m_wifi_widget;
     RemoteWidget m_remote_widget;
     CmdWidget m_cmd_widget;
-    InitWidget m_init_widget;
     
     std::vector<BaseWidget *> m_widgets;
     
