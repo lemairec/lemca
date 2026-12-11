@@ -693,6 +693,7 @@ void OptionWidget::setSizePage4(){
     m_version_selected.clear();
     m_version_selected.addValue(("test"));
     m_version_selected.addValue(("prod"));
+    m_version_selected.addValue(("v_26_03"));
     m_version_selected.addValue(("v_25_03"));
     m_version_selected.addValue(("v_24_03"));
     m_version_selected.addValue(("v_23_03"));
