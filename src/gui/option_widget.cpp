@@ -1145,8 +1145,8 @@ void OptionWidget::setSizePage6(){
     y += m_y_inter;
     m_button_full_screen.setResize(m_part_1_x2, y, m_petit_button);
     y += m_y_inter;
-    m_quit_full_screen.setResizeStd(m_part_1_m, y, "Minimized", true, m_part_1_w*1/4);
-    m_update_network.setResizeStd(m_part_1_m, y, "Update Network", true, m_part_1_w*3/4);
+    m_quit_full_screen.setResizeStd(m_part_1_x+0.25*m_width3*0.44, y, "Minimized", true, m_part_1_w*0.4);
+    m_update_network.setResizeStd(m_part_1_x+0.75*m_width3*0.44, y, "Update Network", true, m_part_1_w*0.4);
     
     y += m_y_inter;
     y += m_y_inter;
