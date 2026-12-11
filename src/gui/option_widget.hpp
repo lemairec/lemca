@@ -158,6 +158,7 @@ public:
     ButtonGui m_make_archive_gps;
     ButtonGui m_button_code_source;
     ButtonGui m_quit_full_screen;
+    ButtonGui m_update_network;
     ButtonGui m_run_cmd;
     
     MyQTNetwork * m_qt_network;

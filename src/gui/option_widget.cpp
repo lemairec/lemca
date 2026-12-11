@@ -1145,7 +1145,8 @@ void OptionWidget::setSizePage6(){
     y += m_y_inter;
     m_button_full_screen.setResize(m_part_1_x2, y, m_petit_button);
     y += m_y_inter;
-    m_quit_full_screen.setResizeStd(m_part_1_m, y, "Minimized", true, m_part_1_w/2);
+    m_quit_full_screen.setResizeStd(m_part_1_m, y, "Minimized", true, m_part_1_w*1/4);
+    m_update_network.setResizeStd(m_part_1_m, y, "Update Network", true, m_part_1_w*3/4);
     
     y += m_y_inter;
     y += m_y_inter;
@@ -1195,6 +1196,7 @@ void OptionWidget::drawPage6(){
     drawPart1Title(m_button_full_screen.m_y-m_y_inter, 3*m_y_inter, "", true);
     drawButtonCheck(m_button_full_screen, f.m_config.m_fullscreen, "full screen");
     drawButtonLabel2(m_quit_full_screen);
+    drawButtonLabel2(m_update_network);
     
     
     drawPart1Title(m_clear_data.m_y-m_y_inter, 3*m_y_inter, "", true);
@@ -1276,6 +1278,9 @@ void OptionWidget::onMousePage6(int x, int y){
     
     if(m_quit_full_screen.isActive(x, y)){
         MainWindow::instancePtr()->quitFullScreen();
+    }
+    if(m_update_network.isActive(x, y)){
+        call("echo lemca | su -c \"sh " + DirectoryManager::instance().getSourceDirectory() + "/src/sh/network_update.sh\"");
     }
     if(m_clear_data.isActive(x, y)){
         DirectoryManager::instance().clearAll();
